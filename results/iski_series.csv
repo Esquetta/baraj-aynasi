@@ -129,6 +129,7 @@ alibey,2026-11-28,69.07,last_14_days
 alibey,2026-11-29,68.78,last_14_days
 alibey,2026-11-30,71.35,last_14_days
 alibey,2026-12-01,73.08,last_14_days
+alibey,2026-12-02,73.86,last_14_days
 buyukcekmece,2024-02-25,73.08,daily_summary
 buyukcekmece,2024-02-29,73.26,daily_summary
 buyukcekmece,2024-03-12,73.82,daily_summary
@@ -165,6 +166,7 @@ buyukcekmece,2024-11-28,28.76,same_day_10y
 buyukcekmece,2024-11-29,28.59,same_day_10y
 buyukcekmece,2024-11-30,28.59,same_day_10y
 buyukcekmece,2024-12-01,9.37,same_day_10y
+buyukcekmece,2024-12-02,28.25,same_day_10y
 buyukcekmece,2025-03-01,72.53,daily_summary
 buyukcekmece,2025-03-02,72.71,daily_summary
 buyukcekmece,2025-07-07,58.83,daily_summary
@@ -199,6 +201,7 @@ buyukcekmece,2025-11-28,20.2,same_day_10y
 buyukcekmece,2025-11-29,19.88,same_day_10y
 buyukcekmece,2025-11-30,19.88,month_end
 buyukcekmece,2025-12-01,10.95,same_day_10y
+buyukcekmece,2025-12-02,19.41,same_day_10y
 buyukcekmece,2025-12-08,18.77,daily_summary
 buyukcekmece,2025-12-10,18.46,daily_summary
 buyukcekmece,2025-12-31,16.27,month_end
@@ -259,6 +262,7 @@ buyukcekmece,2026-11-28,44.11,last_14_days
 buyukcekmece,2026-11-29,44.8,last_14_days
 buyukcekmece,2026-11-30,46.88,last_14_days
 buyukcekmece,2026-12-01,73.08,last_14_days
+buyukcekmece,2026-12-02,50.04,last_14_days
 darlik,2024-02-25,89.75,daily_summary
 darlik,2024-02-29,89.06,daily_summary
 darlik,2024-03-12,86.61,daily_summary
@@ -389,6 +393,7 @@ darlik,2026-11-28,93.36,last_14_days
 darlik,2026-11-29,93.14,last_14_days
 darlik,2026-11-30,94.24,last_14_days
 darlik,2026-12-01,96.65,last_14_days
+darlik,2026-12-02,99.54,last_14_days
 elmali,2024-02-25,89.46,daily_summary
 elmali,2024-02-29,89.54,daily_summary
 elmali,2024-03-12,89.38,daily_summary
@@ -425,6 +430,7 @@ elmali,2024-11-28,58.54,same_day_10y
 elmali,2024-11-29,58.23,same_day_10y
 elmali,2024-11-30,58.23,same_day_10y
 elmali,2024-12-01,58.07,same_day_10y
+elmali,2024-12-02,58.02,same_day_10y
 elmali,2025-03-01,89.71,daily_summary
 elmali,2025-03-02,92.62,daily_summary
 elmali,2025-07-07,78.54,daily_summary
@@ -459,6 +465,7 @@ elmali,2025-11-28,49.27,same_day_10y
 elmali,2025-11-29,49.17,same_day_10y
 elmali,2025-11-30,49.32,month_end
 elmali,2025-12-01,49.79,same_day_10y
+elmali,2025-12-02,50.05,same_day_10y
 elmali,2025-12-08,53.91,daily_summary
 elmali,2025-12-10,54.48,daily_summary
 elmali,2025-12-31,57.66,month_end
@@ -519,6 +526,7 @@ elmali,2026-11-28,68.42,last_14_days
 elmali,2026-11-29,68.29,last_14_days
 elmali,2026-11-30,70.73,last_14_days
 elmali,2026-12-01,73.29,last_14_days
+elmali,2026-12-02,78.29,last_14_days
 istrancalar,2024-02-25,57.58,daily_summary
 istrancalar,2024-02-29,54.67,daily_summary
 istrancalar,2024-03-12,60.99,daily_summary
@@ -555,6 +563,7 @@ istrancalar,2024-11-28,33.95,same_day_10y
 istrancalar,2024-11-29,32.81,same_day_10y
 istrancalar,2024-11-30,31.15,same_day_10y
 istrancalar,2024-12-01,5.59,same_day_10y
+istrancalar,2024-12-02,28.17,same_day_10y
 istrancalar,2025-03-01,95.88,daily_summary
 istrancalar,2025-03-02,95.29,daily_summary
 istrancalar,2025-07-07,26.69,daily_summary
@@ -589,6 +598,7 @@ istrancalar,2025-11-28,24.38,same_day_10y
 istrancalar,2025-11-29,24.8,same_day_10y
 istrancalar,2025-11-30,26.16,month_end
 istrancalar,2025-12-01,2.91,same_day_10y
+istrancalar,2025-12-02,27.76,same_day_10y
 istrancalar,2025-12-08,31.83,daily_summary
 istrancalar,2025-12-10,31.66,daily_summary
 istrancalar,2025-12-31,42.52,month_end
@@ -649,6 +659,7 @@ istrancalar,2026-11-28,36.2,last_14_days
 istrancalar,2026-11-29,81.27,last_14_days
 istrancalar,2026-11-30,98.95,last_14_days
 istrancalar,2026-12-01,20.55,last_14_days
+istrancalar,2026-12-02,96.68,last_14_days
 kazandere,2024-02-25,60.22,daily_summary
 kazandere,2024-02-29,60.44,daily_summary
 kazandere,2024-03-12,60.06,daily_summary
@@ -779,6 +790,7 @@ kazandere,2026-11-28,13.88,last_14_days
 kazandere,2026-11-29,25.64,last_14_days
 kazandere,2026-11-30,35.84,last_14_days
 kazandere,2026-12-01,73.08,last_14_days
+kazandere,2026-12-02,51.06,last_14_days
 omerli,2024-02-25,88.25,daily_summary
 omerli,2024-02-29,87.93,daily_summary
 omerli,2024-03-12,87.45,daily_summary
@@ -909,6 +921,7 @@ omerli,2026-11-28,79.55,last_14_days
 omerli,2026-11-29,79.23,last_14_days
 omerli,2026-11-30,79.63,last_14_days
 omerli,2026-12-01,80.84,last_14_days
+omerli,2026-12-02,84.51,last_14_days
 pabucdere,2024-02-25,59.26,daily_summary
 pabucdere,2024-02-29,59.49,daily_summary
 pabucdere,2024-03-12,59.67,daily_summary
@@ -945,6 +958,7 @@ pabucdere,2024-11-28,6.17,same_day_10y
 pabucdere,2024-11-29,5.76,same_day_10y
 pabucdere,2024-11-30,5.69,same_day_10y
 pabucdere,2024-12-01,5.59,same_day_10y
+pabucdere,2024-12-02,5.42,same_day_10y
 pabucdere,2025-03-01,80.88,daily_summary
 pabucdere,2025-03-02,81.2,daily_summary
 pabucdere,2025-07-07,60.27,daily_summary
@@ -979,6 +993,7 @@ pabucdere,2025-11-28,3.13,same_day_10y
 pabucdere,2025-11-29,3.06,same_day_10y
 pabucdere,2025-11-30,2.88,month_end
 pabucdere,2025-12-01,2.91,same_day_10y
+pabucdere,2025-12-02,2.96,same_day_10y
 pabucdere,2025-12-08,2.5,daily_summary
 pabucdere,2025-12-10,2.48,daily_summary
 pabucdere,2025-12-31,4.0,month_end
@@ -1039,6 +1054,7 @@ pabucdere,2026-11-28,7.67,last_14_days
 pabucdere,2026-11-29,14.91,last_14_days
 pabucdere,2026-11-30,19.56,last_14_days
 pabucdere,2026-12-01,20.55,last_14_days
+pabucdere,2026-12-02,21.38,last_14_days
 sazlidere,2024-02-25,56.11,daily_summary
 sazlidere,2024-02-29,56.64,daily_summary
 sazlidere,2024-03-12,57.75,daily_summary
@@ -1169,6 +1185,7 @@ sazlidere,2026-11-28,46.37,last_14_days
 sazlidere,2026-11-29,46.91,last_14_days
 sazlidere,2026-11-30,48.66,last_14_days
 sazlidere,2026-12-01,73.08,last_14_days
+sazlidere,2026-12-02,51.06,last_14_days
 terkos,2024-02-25,72.64,daily_summary
 terkos,2024-02-29,73.53,daily_summary
 terkos,2024-03-12,77.14,daily_summary
@@ -1205,6 +1222,7 @@ terkos,2024-11-28,34.83,same_day_10y
 terkos,2024-11-29,34.38,same_day_10y
 terkos,2024-11-30,34.23,same_day_10y
 terkos,2024-12-01,33.93,same_day_10y
+terkos,2024-12-02,33.63,same_day_10y
 terkos,2025-03-01,77.51,daily_summary
 terkos,2025-03-02,78.24,daily_summary
 terkos,2025-07-07,66.55,daily_summary
@@ -1239,6 +1257,7 @@ terkos,2025-11-28,20.84,same_day_10y
 terkos,2025-11-29,20.72,same_day_10y
 terkos,2025-11-30,20.59,month_end
 terkos,2025-12-01,20.47,same_day_10y
+terkos,2025-12-02,20.22,same_day_10y
 terkos,2025-12-08,20.47,daily_summary
 terkos,2025-12-10,20.09,daily_summary
 terkos,2025-12-31,17.39,month_end
@@ -1299,3 +1318,4 @@ terkos,2026-11-28,54.9,last_14_days
 terkos,2026-11-29,55.6,last_14_days
 terkos,2026-11-30,60.13,last_14_days
 terkos,2026-12-01,62.43,last_14_days
+terkos,2026-12-02,63.86,last_14_days
