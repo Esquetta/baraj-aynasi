@@ -33,7 +33,7 @@ unet = [
 ]
 
 [build-system]
-requires = ["uv_build>=0.9.27,<0.10"]
+requires = ["uv_build>=0.13.7,<0.14"]
 build-backend = "uv_build"
 
 [tool.uv.sources]
