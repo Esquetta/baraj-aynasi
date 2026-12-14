@@ -19,6 +19,7 @@ DAM_KEYS = {
     "Pabucdere": "pabucdere",
     "Istrancalar": "istrancalar",
 }
+MATCH_POINTS = 0.5
 
 
 def _date(s: str) -> pd.Timestamp:
@@ -44,6 +45,32 @@ def parse_page_windows(path: Path) -> pd.DataFrame:
             rows += [(DAM_KEYS[name], _date(r["tarih"]), float(r["dolulukOrani"]), source) for r in windows[key]]
         rows += [(DAM_KEYS[name], _date(r["tarih"]), float(r["oran"]), "same_day_10y") for r in windows["onyil"]]
     return pd.DataFrame(rows, columns=["dam", "date", "occupancy_pct", "source"])
+
+
+def mislabelled(raw: dict, reported: pd.DataFrame) -> list[str]:
+    """What shows that a page read (the live_*.json shape) holds one reservoir's data under another's name.
+
+    The ten-year window has to match İBB's figures (`reported`: dam, date, occupancy_pct) for the years
+    they share, and its latest figure has to match the 14-day window's for that day. No two
+    reservoirs may share a window. An empty list means the read is sound."""
+    known = reported.set_index(["dam", "date"]).occupancy_pct
+    out = []
+    for name, windows in raw.items():
+        shared = [(float(r["oran"]), (DAM_KEYS[name], _date(r["tarih"]))) for r in windows["onyil"]]
+        gaps = [abs(v - known[k]) for v, k in shared if k in known.index]
+        if not gaps or np.median(gaps) > MATCH_POINTS:
+            out.append(f"{name}: ten-year window is not this reservoir's in the IBB data")
+        latest = windows["onyil"][-1]  # the page may update its windows at different times of the day
+        recent = {r["tarih"]: float(r["dolulukOrani"]) for r in windows["ondort"]}
+        if abs(float(latest["oran"]) - recent.get(latest["tarih"], np.inf)) > MATCH_POINTS:
+            out.append(f"{name}: the ten-year and 14-day windows disagree on {latest['tarih']}")
+    for key in ("ayson", "ondort", "onyil"):
+        first = {}
+        for name, windows in raw.items():
+            other = first.setdefault(json.dumps(windows[key]), name)
+            if other != name:
+                out.append(f"{name}: same {key} window as {other}")
+    return out
 
 
 PRIORITY = ["daily_summary", "last_14_days", "month_end", "same_day_10y"]

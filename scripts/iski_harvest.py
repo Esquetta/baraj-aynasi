@@ -8,7 +8,9 @@ year the ten-year window fills in every calendar day of 2024-2026.
 
     uv run --extra harvest python scripts/iski_harvest.py
 
-Writes data/iski/live_<date>.json (same shape scripts/iski_check.py reads).
+Writes data/iski/live_<date>.json (same shape scripts/iski_check.py reads), but only
+if every reservoir's windows are its own: the ten-year window is checked against İBB's
+figures, so the İBB file has to be in data/ibb/.
 """
 
 import datetime as dt
@@ -18,10 +20,12 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-from baraj_aynasi.iski import DAM_KEYS
+from baraj_aynasi import ibb
+from baraj_aynasi.iski import DAM_KEYS, mislabelled
 
 URL = "https://iski.istanbul/baraj-doluluk/"
 OUT = Path("data/iski")
+LAST_REQUEST = "/sonOnYildakiDolulukOrani/"
 
 # Reads the chart component's state for the reservoir selected in the detail tab.
 READ_STATE = """(name) => {
@@ -51,14 +55,11 @@ def harvest() -> dict:
         page.get_by_text("BARAJ DETAY GRAFİKLERİ").click()
         select = page.locator("select").filter(has=page.locator("option[value='Omerli']"))
         for name in DAM_KEYS:
-            select.select_option(name)
-            page.wait_for_function(
-                "(name) => { let ok = false; (function w(vm){ if (vm.$data && vm.$data.selectValue === name"
-                " && (vm.$data.sonOnYildakiDolulukOrani || []).length) ok = true; vm.$children.forEach(w); })(window.$nuxt); return ok; }",
-                arg=name,
-                timeout=30_000,
-            )
-            page.wait_for_timeout(1500)  # let the three per-reservoir requests settle
+            # The page asks for a reservoir's windows one after another, the ten-year one last, and
+            # shows the previous reservoir's until they arrive.
+            with page.expect_response(lambda r, name=name: LAST_REQUEST in r.url and r.url.endswith(f"barajAdi={name}"), timeout=60_000):
+                select.select_option(name)
+            page.wait_for_timeout(500)  # let the page put the answer in its state
             state = page.evaluate(READ_STATE, name)
             if not state or not all(state.values()):
                 raise RuntimeError(f"no data shown for {name}")
@@ -74,6 +75,11 @@ def main() -> int:
         print(f"{path} already exists")
         return 0
     data = harvest()
+    reported = ibb.load()
+    reported["dam"] = reported.ibb_column.str.lower()
+    if wrong := mislabelled(data, reported):
+        print("not saved, windows under the wrong reservoir:", *wrong, sep="\n  ")
+        return 1
     OUT.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     days = {r["tarih"] for d in data.values() for r in d["onyil"]}

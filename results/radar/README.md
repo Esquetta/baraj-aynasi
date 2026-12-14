@@ -177,6 +177,10 @@ read adds that day and the same day in 2024 and 2025. Pairs are made like
 per day, within a day of a figure. Both curve sets are scored on the same pairs, for the
 five offered reservoirs.
 
+**Data correction, 2026-12-14.** Some İSKİ figures collected from 2026-12-01 on had been
+stored under the wrong reservoir and were corrected before this test was scored (see
+[docs/data-sources.md](../../docs/data-sources.md)). The rule and the curves didn't change.
+
 **Decision, on the series as of 2026-12-21**, run from 2026-12-22. Earlier runs don't
 count. `.github/workflows/orbit-test.yml` runs the script on 2026-12-22 and 2027-02-01
 and opens an issue with its output.
@@ -192,6 +196,15 @@ and opens an issue with its output.
 4. Either way the result is written here. The other reservoirs are only reported.
    Errors by satellite (Sentinel-1A, against 1C and 1D, which the curves never saw in
    training) are reported and don't change the decision.
+
+### Known weakness: the rise at Istrancalar, late 2026
+
+İSKİ's figure for Istrancalar went from 36% on 2026-11-28 to 99% on 2026-11-30. The radar
+followed it on 2026-11-29 (76% against 81%) but read 42% on 2026-11-30, 57 points low. Rough
+water in a storm looks bright to radar and is the likely cause, but that wasn't checked.
+The last five comparisons up to 2026-12-12 miss by 22.9 points on average, above the stop
+line, while the average since 2024 is 6.6. Passes on orbit 58 read lowest, which the orbit
+test above is about.
 
 ## Reproduce
 

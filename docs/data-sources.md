@@ -100,12 +100,19 @@ shown next to them on the project page.
   every day of 2024–2026. It runs once a day after about 09:30 Istanbul time,
   when İSKİ updates the page, from a scheduled task on the author's machine
   that calls `scripts/iski_publish.py` (harvest, rescore, rebuild, push).
+- Figures read between 2026-12-01 and 2026-12-14 were partly stored under the wrong
+  reservoir: the page answered slowly and the script read the previous reservoir's
+  windows. The site and `results/iski_series.csv` showed wrong İSKİ figures until the
+  correction on 2026-12-14. Windows that weren't the reservoir's own were dropped, and
+  the figures for 1 to 14 December come from correct reads. The script now waits for the
+  reservoir's own answer, and saves nothing if a ten-year window doesn't match İBB's
+  figures or two reservoirs share a window.
 - Wayback Machine copies of the page's daily summary (`gunlukOzet`) cover 20
   dates from 2024-01-21 to 2025-12-10.
-- On the 380 reservoir-days that İBB also covered as of 2026-11-04, 362 agree to
-  within 0.05 points. The other 18 are six reservoirs on 2023-10-31, 2023-11-03
-  and 2023-11-04, in the page's ten-year window, and differ by up to 2.7 points
-  (Kazandere). The cause is not known. `scripts/iski_check.py` prints the
+- On the 2,820 reservoir-days that İBB also covered as of 2026-12-14, 2,789 agree to
+  within 0.05 points. The other 31 are Terkos on 2020-12-14 and up to six reservoirs on
+  2023-10-31 and 2023-11-03 to 2023-11-06, in the page's ten-year window, and differ by
+  up to 2.7 points (Kazandere). The cause is not known. `scripts/iski_check.py` prints the
   count, maximum and median of this comparison on every run.
 - No open licence for İSKİ's figures was found. The raw files stay in
   `data/iski/`. Reproduced, credited to İSKİ, for comparison: the figures

@@ -5,6 +5,7 @@ import pandas as pd
 from baraj_aynasi.iski import (
     load_collected,
     match_nearest,
+    mislabelled,
     one_per_scene,
     parse_daily_summary,
     parse_page_windows,
@@ -104,3 +105,36 @@ def test_series_keeps_after_cutoff_best_source(tmp_path):
     assert out.date.dt.strftime("%Y-%m-%d").tolist() == ["2024-03-01", "2025-10-31", "2026-10-31"]
     assert out.occupancy_pct.tolist() == [80.0, 16.9, 78.99]
     assert out.source.tolist() == ["daily_summary", "same_day_10y", "last_14_days"]
+
+
+def _read(values, today=None):
+    """A page read where each reservoir's figure is the same on every day."""
+    days = [f"04.11.{y}" for y in range(2020, 2025)]
+    return {
+        name: {
+            "onyil": [{"oran": v, "tarih": d} for d in days],
+            "ondort": [{"dolulukOrani": v, "tarih": "03.11.2024"}, {"dolulukOrani": (today or {}).get(name, v), "tarih": "04.11.2024"}],
+            "ayson": [{"dolulukOrani": v, "tarih": "31.10.2024"}],
+        }
+        for name, v in values.items()
+    }
+
+
+def _reported(values):
+    return pd.DataFrame(
+        [{"dam": dam, "date": pd.Timestamp(y, 11, 4), "occupancy_pct": v} for dam, v in values.items() for y in range(2020, 2024)]
+    )
+
+
+def test_mislabelled_accepts_each_reservoirs_own_windows():
+    assert mislabelled(_read({"Omerli": 50.0, "Darlik": 70.0}), _reported({"omerli": 50.0, "darlik": 70.0})) == []
+
+
+def test_mislabelled_catches_the_previous_reservoirs_windows():
+    found = mislabelled(_read({"Omerli": 50.0, "Darlik": 50.0}), _reported({"omerli": 50.0, "darlik": 70.0}))
+    assert found and all(f.startswith("Darlik") for f in found)
+
+
+def test_mislabelled_catches_a_14_day_window_that_does_not_belong():
+    found = mislabelled(_read({"Omerli": 50.0, "Darlik": 70.0}, today={"Darlik": 50.0}), _reported({"omerli": 50.0, "darlik": 70.0}))
+    assert found == ["Darlik: the ten-year and 14-day windows disagree on 04.11.2024"]

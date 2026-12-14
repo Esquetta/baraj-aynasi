@@ -25,6 +25,8 @@ from baraj_aynasi.iski import load_collected, series
 
 IN = Path("data/iski")
 OUT = Path("results/iski_series.csv")
+# Through uv, so the harvest extra is installed again if a plain `uv sync` removed it.
+HARVEST = ["uv", "run", "--frozen", "--extra", "harvest", "python", "scripts/iski_harvest.py"]
 RADAR = "results/radar/vv_fixed"
 PUBLISHED = ["results/iski_series.csv", "results/iski_check.csv", "results/iski_metrics.csv", f"{RADAR}/iski_check.csv", f"{RADAR}/iski_metrics.csv", "site"]
 
@@ -98,7 +100,7 @@ def main() -> None:
     print(f"--- {date.today()}")
     harvest_failed = False
     if not args.no_harvest:
-        harvest_failed = subprocess.run([sys.executable, "scripts/iski_harvest.py"], check=False).returncode != 0
+        harvest_failed = subprocess.run(HARVEST, check=False).returncode != 0
     if not args.no_push and not ready_to_publish():
         sys.exit(1)
     build()
