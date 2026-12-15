@@ -16,8 +16,10 @@ figures, so the İBB file has to be in data/ibb/.
 import datetime as dt
 import json
 import sys
+import time
 from pathlib import Path
 
+from playwright.sync_api import Error as PageError
 from playwright.sync_api import sync_playwright
 
 from baraj_aynasi import ibb
@@ -26,6 +28,8 @@ from baraj_aynasi.iski import DAM_KEYS, mislabelled
 URL = "https://iski.istanbul/baraj-doluluk/"
 OUT = Path("data/iski")
 LAST_REQUEST = "/sonOnYildakiDolulukOrani/"
+TRIES = 3
+WAIT_S = 120  # between tries; the scheduled task is stopped after 15 minutes
 
 # Reads the chart component's state for the reservoir selected in the detail tab.
 READ_STATE = """(name) => {
@@ -68,18 +72,30 @@ def harvest() -> dict:
     return out
 
 
+def checked(data: dict) -> dict:
+    """The read, or a RuntimeError if a reservoir's windows aren't its own."""
+    reported = ibb.load()
+    reported["dam"] = reported.ibb_column.str.lower()
+    if wrong := mislabelled(data, reported):
+        raise RuntimeError("windows under the wrong reservoir: " + "; ".join(wrong))
+    return data
+
+
 def main() -> int:
     today = dt.date.today().isoformat()
     path = OUT / f"live_{today}.json"
     if path.exists():
         print(f"{path} already exists")
         return 0
-    data = harvest()
-    reported = ibb.load()
-    reported["dam"] = reported.ibb_column.str.lower()
-    if wrong := mislabelled(data, reported):
-        print("not saved, windows under the wrong reservoir:", *wrong, sep="\n  ")
-        return 1
+    for attempt in range(1, TRIES + 1):
+        try:
+            data = checked(harvest())
+            break
+        except (PageError, RuntimeError) as exc:  # the page is slow or down at times
+            print(f"try {attempt} of {TRIES}: {str(exc).splitlines()[0]}", flush=True)
+            if attempt == TRIES:
+                return 1
+            time.sleep(WAIT_S)
     OUT.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     days = {r["tarih"] for d in data.values() for r in d["onyil"]}
