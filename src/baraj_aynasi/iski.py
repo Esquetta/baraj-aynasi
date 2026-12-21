@@ -20,6 +20,10 @@ DAM_KEYS = {
     "Istrancalar": "istrancalar",
 }
 MATCH_POINTS = 0.5
+# The largest change over a week, in occupancy points, that is published without the author
+# looking. The largest real ones in İSKİ's 2024-2026 figures: 62.1 at Istrancalar, 26.5 elsewhere.
+WEEK_LIMIT = 30.0
+WEEK_LIMITS = {"istrancalar": 65.0}
 
 
 def _date(s: str) -> pd.Timestamp:
@@ -70,6 +74,26 @@ def mislabelled(raw: dict, reported: pd.DataFrame) -> list[str]:
             other = first.setdefault(json.dumps(windows[key]), name)
             if other != name:
                 out.append(f"{name}: same {key} window as {other}")
+    return out
+
+
+def deviations(new: pd.DataFrame, published: pd.DataFrame) -> list[str]:
+    """Reservoirs whose newest figure in `new` is further than its limit from the published figure of
+    a week earlier (the last one at least seven days older). Both are series: dam, date, occupancy_pct.
+    An empty list means every figure can be published."""
+    out = []
+    for dam, rows in new.groupby("dam"):
+        latest = rows.loc[rows.date.idxmax()]
+        old = published[(published.dam == dam) & (published.date <= latest.date - pd.Timedelta(days=7))]
+        if old.empty:
+            continue
+        before = old.loc[old.date.idxmax()]
+        limit = WEEK_LIMITS.get(dam, WEEK_LIMIT)
+        if abs(latest.occupancy_pct - before.occupancy_pct) > limit:
+            out.append(
+                f"{dam}: {before.occupancy_pct} on {before.date:%Y-%m-%d}, "
+                f"{latest.occupancy_pct} on {latest.date:%Y-%m-%d} (limit {limit:.0f} points)"
+            )
     return out
 
 

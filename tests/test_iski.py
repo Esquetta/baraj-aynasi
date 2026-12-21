@@ -3,6 +3,7 @@ import json
 import pandas as pd
 
 from baraj_aynasi.iski import (
+    deviations,
     load_collected,
     match_nearest,
     mislabelled,
@@ -138,3 +139,28 @@ def test_mislabelled_catches_the_previous_reservoirs_windows():
 def test_mislabelled_catches_a_14_day_window_that_does_not_belong():
     found = mislabelled(_read({"Omerli": 50.0, "Darlik": 70.0}, today={"Darlik": 50.0}), _reported({"omerli": 50.0, "darlik": 70.0}))
     assert found == ["Darlik: the ten-year and 14-day windows disagree on 04.11.2024"]
+
+
+def _weekly(rows):
+    return pd.DataFrame(rows, columns=["dam", "date", "occupancy_pct"]).assign(date=lambda d: pd.to_datetime(d.date))
+
+
+def test_deviations_holds_a_figure_past_its_weekly_limit():
+    published = _weekly([("omerli", "2026-12-13", 80.0), ("omerli", "2026-12-14", 81.0), ("terkos", "2026-12-14", 70.0)])
+    new = _weekly([("omerli", "2026-12-20", 60.0), ("omerli", "2026-12-21", 50.9), ("terkos", "2026-12-21", 40.0)])
+    # Ömerli's newest figure is 30.1 from the one a week earlier; Terkos is exactly at the limit.
+    assert deviations(new, published) == ["omerli: 81.0 on 2026-12-14, 50.9 on 2026-12-21 (limit 30 points)"]
+
+
+def test_deviations_gives_istrancalar_its_own_limit():
+    published = _weekly([("istrancalar", "2026-10-29", 37.89), ("kazandere", "2026-10-29", 37.89)])
+    new = _weekly([("istrancalar", "2026-11-05", 100.0), ("kazandere", "2026-11-05", 100.0)])
+    assert [m.split(":")[0] for m in deviations(new, published)] == ["kazandere"]
+    assert deviations(_weekly([("istrancalar", "2026-11-05", 34.0)]), _weekly([("istrancalar", "2026-10-29", 100.0)])) != []
+
+
+def test_deviations_compares_with_the_last_figure_a_week_or_more_older():
+    published = _weekly([("omerli", "2026-12-07", 20.0), ("omerli", "2026-12-18", 85.0)])
+    # After a missed week nothing is exactly seven days older; 12-18 is too recent to count.
+    assert len(deviations(_weekly([("omerli", "2026-12-21", 84.0)]), published)) == 1
+    assert deviations(_weekly([("darlik", "2026-12-21", 84.0)]), published) == []
