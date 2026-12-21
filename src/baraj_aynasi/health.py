@@ -9,14 +9,15 @@ import pandas as pd
 STOP_LINE = 10.0  # occupancy points, the project's stop rule on held-out error
 RECENT_PAIRS = 5
 MAX_AGE_DAYS = 2
+ISKI_MAX_AGE_DAYS = 9  # the İSKİ task runs once a week
 RADAR_MAX_AGE_DAYS = 21
 PAGE_TITLE = "Live page differs from main"
 
 
 def iski_stale(series: pd.DataFrame, today: pd.Timestamp) -> dict[str, str]:
-    """İSKİ figures come from a task on the author's machine; each missed day loses its ten-year window."""
+    """İSKİ figures come from a task on the author's machine; a missed week leaves the page a week behind."""
     last = series.groupby("dam").date.max().min()
-    if (today - last).days <= MAX_AGE_DAYS:
+    if (today - last).days <= ISKI_MAX_AGE_DAYS:
         return {}
     return {
         "İSKİ figures have stopped updating": (

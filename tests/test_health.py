@@ -19,8 +19,8 @@ def test_radar_stale_looks_at_offered_reservoirs_only():
     assert radar_stale(est, {"x": "X"}, TODAY + pd.Timedelta(days=30))
 
 
-def test_iski_stale_after_two_days():
-    series = pd.DataFrame({"dam": "x", "date": pd.to_datetime(["2026-10-01", "2026-11-02"])})
+def test_iski_stale_after_nine_days():
+    series = pd.DataFrame({"dam": "x", "date": pd.to_datetime(["2026-10-01", "2026-10-26"])})
     assert iski_stale(series, TODAY) == {}
     assert list(iski_stale(series, TODAY + pd.Timedelta(days=1))) == ["İSKİ figures have stopped updating"]
 
